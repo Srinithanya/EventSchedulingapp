@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PulseEvents — Make Every Moment Count</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6c63ff;
+      --accent: #ff5f9e;
+      --bg: linear-gradient(135deg, #e0e7ff, #fdf2f8);
+      --text-dark: #1f2937;
+      --text-light: #6b7280;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Floating blobs */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.6;
+      animation: float 15s ease-in-out infinite;
+      z-index: -1;
+    }
+    .blob1 { background: #9b7ef4; width: 300px; height: 300px; top: -50px; left: -80px; animation-delay: 0s; }
+    .blob2 { background: #f472b6; width: 250px; height: 250px; bottom: 50px; right: -60px; animation-delay: 5s; }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(40px) scale(1.1); }
+    }
+
+    /* HEADER */
+    header {
+      background: white;
+      box-shadow: var(--shadow);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0; z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: var(--text-dark);
+      margin-left: 1.5rem;
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: auto;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 300px;
+      animation: fadeInLeft 1.2s ease;
+    }
+
+    .hero-text h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .hero-text h1 span {
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      color: transparent;
+      animation: gradientText 3s ease infinite alternate;
+    }
+
+    @keyframes gradientText {
+      from { background-position: left; }
+      to { background-position: right; }
+    }
+
+    .hero-text p {
+      margin-top: 1rem;
+      font-size: 1.1rem;
+      color: var(--text-light);
+      line-height: 1.6;
+      max-width: 500px;
+    }
+
+    .hero-buttons {
+      margin-top: 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      color: white;
+      padding: 0.8rem 1.6rem;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: var(--shadow);
+      margin-right: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(108,99,255,0.4);
+    }
+
+    .btn.ghost {
+      background: white;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .hero-img {
+      flex: 1;
+      text-align: center;
+      animation: fadeInRight 1.2s ease;
+    }
+
+    .hero-img img {
+      width: 85%;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.5s ease;
+    }
+
+    .hero-img img:hover {
+      transform: scale(1.03) rotate(1deg);
+    }
+
+    /* FEATURES */
+    .features {
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+
+    .features h2 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .feature {
+      background: white;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 2rem;
+      transition: all 0.3s ease;
+    }
+
+    .feature:hover {
+      transform: translateY(-8px);
+      background: linear-gradient(145deg, #f3e8ff, #fff0f8);
+    }
+
+    .feature h3 {
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--primary);
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    footer a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      margin: 0 0.5rem;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero { flex-direction: column; text-align: center; }
+      nav { display: none; }
+      .hero-img img { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+
+  <header>
+    <a class="logo" href="index.html">PulseEvents</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="events.html">Events</a>
+      <a href="create.html">Create Event</a>
+      <a href="login.html">Log In</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Make Every <span>Moment</span> Count</h1>
+      <p>PulseEvents helps you create, schedule, and manage your events in a visually beautiful!!</p>
+      <div class="hero-buttons">
+        <a href="events.html" class="btn">Explore Events</a>
+        <a href="create.html" class="btn ghost">Create Event</a>
+      </div>
+    </div>
+
+    <div class="hero-img">
+      <img src="event-scheduler-concepts-vector.jpg" alt="Event Scheduler Preview">
+    </div>
+  </section>
+
+  <section class="features">
+    <h2>Why You’ll Love PulseEvents 💜</h2>
+    <div class="grid">
+      <div class="feature">
+        <h3>📅 Smart Calendar</h3>
+        <p>See your entire month at a glance — colorful, interactive, and simple to use.</p>
+      </div>
+      <div class="feature">
+        <h3>⚙️ Local-First Storage</h3>
+        <p>Your events stay on your device, secure and accessible — with easy export/import.</p>
+      </div>
+      <div class="feature">
+        <h3>🧠 Smart Reminders</h3>
+        <p>Never miss an event! Instant local notifications keep you updated.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© <span id="year"></span> PulseEvents</p>
+    <div>
+      <a href="#">Privacy</a> |
+      <a href="#">Terms</a> |
+      <a href="#">Support</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
